@@ -57,22 +57,23 @@ if [ ! -f ".env" ]; then
     echo "======================================================"
     echo ""
 
-    read -p "Enter API_ID [default: 6]: " INPUT_API_ID
+    # Explicitly read from /dev/tty so curl | bash works without EOF aborts
+    read -p "Enter API_ID [default: 6]: " INPUT_API_ID < /dev/tty || true
     API_ID=${INPUT_API_ID:-6}
 
-    read -p "Enter API_HASH [default: eb066357cf21a1154b12e75618a99bcc]: " INPUT_API_HASH
+    read -p "Enter API_HASH [default: eb066357cf21a1154b12e75618a99bcc]: " INPUT_API_HASH < /dev/tty || true
     API_HASH=${INPUT_API_HASH:-eb066357cf21a1154b12e75618a99bcc}
 
-    read -p "Enter Phone Number (e.g. +79...): " PHONE_NUMBER
-    read -p "Enter 2FA Password (leave empty if none): " PASSWORD_2FA
+    read -p "Enter Phone Number (e.g. +79...): " PHONE_NUMBER < /dev/tty || true
+    read -p "Enter 2FA Password (leave empty if none): " PASSWORD_2FA < /dev/tty || true
 
-    read -p "Use SOCKS5 Proxy? (y/N) [default: N]: " USE_PROXY_CHOICE
+    read -p "Use SOCKS5 Proxy? (y/N) [default: N]: " USE_PROXY_CHOICE < /dev/tty || true
     if [[ "$USE_PROXY_CHOICE" =~ ^[Yy]$ ]]; then
         USE_PROXY="true"
-        read -p "Enter Proxy IP [default: 127.0.0.1]: " INPUT_PROXY_IP
+        read -p "Enter Proxy IP [default: 127.0.0.1]: " INPUT_PROXY_IP < /dev/tty || true
         PROXY_IP=${INPUT_PROXY_IP:-127.0.0.1}
 
-        read -p "Enter Proxy Port [default: 1080]: " INPUT_PROXY_PORT
+        read -p "Enter Proxy Port [default: 1080]: " INPUT_PROXY_PORT < /dev/tty || true
         PROXY_PORT=${INPUT_PROXY_PORT:-1080}
     else
         USE_PROXY="false"
@@ -94,7 +95,7 @@ EOF
     echo "[-] Saved credentials to .env"
 fi
 
-# 5. Run Scraper
+# 5. Run Scraper with TTY preserved
 echo ""
 echo "[-] Starting downloader..."
-node fetch.js
+node fetch.js < /dev/tty

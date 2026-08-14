@@ -12,7 +12,7 @@ Ensure **Node.js** is installed on your system:
 - **Node.js version**: `v18.0.0` or higher (LTS recommended).
 - **Download**: [https://nodejs.org](https://nodejs.org)
 
-Verify your installation:
+Check your installation:
 ```bash
 node -v
 npm -v
@@ -20,14 +20,14 @@ npm -v
 
 ---
 
-## ⚡ Quick Start (Single-Script Setup)
+## ⚡ Quick Start (Single-Command Setup)
 
-Both platforms handle everything automatically (dependency install, `fetch.js` retrieval, credential setup, and execution).
+Both platforms handle everything automatically (dependency install, script retrieval, `.env` configuration, and execution).
 
 ### 🐧 Linux / macOS:
 Run directly in your terminal:
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/roon9e/tgifts/main/install.sh](https://raw.githubusercontent.com/roon9e/tgifts/main/install.sh) | bash
+curl -fsSL https://raw.githubusercontent.com/roon9e/tgifts/main/install.sh | bash
 ```
 
 ---
@@ -37,16 +37,16 @@ curl -fsSL [https://raw.githubusercontent.com/roon9e/tgifts/main/install.sh](htt
 #### Option A: One-liner via Command Prompt / PowerShell
 Open `cmd` or `PowerShell` and run:
 ```cmd
-curl.exe -fsSL [https://raw.githubusercontent.com/roon9e/tgifts/main/install.cmd](https://raw.githubusercontent.com/roon9e/tgifts/main/install.cmd) -o install.cmd && install.cmd
+curl.exe -fsSL https://raw.githubusercontent.com/roon9e/tgifts/main/install.cmd -o install.cmd && install.cmd
 ```
 
 #### Option B: Manual Download
-1. Download only [`install.cmd`](https://raw.githubusercontent.com/roon9e/tgifts/main/install.cmd).
+1. Download [`install.cmd`](https://raw.githubusercontent.com/roon9e/tgifts/main/install.cmd).
 2. Double-click `install.cmd` to run.
 
 ---
 
-## 🛠 Manual Setup (Without Installer Scripts)
+## 🛠 Manual Installation
 
 If you prefer to configure everything manually:
 
@@ -89,7 +89,7 @@ node fetch.js
 1. Go to [https://my.telegram.org](https://my.telegram.org) and log in.
 2. Navigate to **API development tools**.
 3. Create an app to get your **`api_id`** and **`api_hash`**.
-4. *(Optional)* Press **Enter** during script setup to use official default keys (`API_ID: 6`).
+4. *(Optional)* Press **Enter** during setup to use official default keys (`API_ID: 6`).
 
 ### 🇷🇺 Tip for Russian Numbers (+7)
 Telegram requires your IP country to match your phone number country during web login (foreign VPNs will fail).
