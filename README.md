@@ -60,8 +60,8 @@ npm install teleproto input socks dotenv --loglevel=error --no-audit --no-fund
 ### 2. Configure Environment (`.env`)
 Create a `.env` file in the project folder:
 ```ini
-API_ID=6
-API_HASH=eb066357cf21a1154b12e75618a99bcc
+API_ID=
+API_HASH=
 PHONE_NUMBER=+79000000000
 PASSWORD_2FA=
 

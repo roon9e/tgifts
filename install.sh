@@ -44,10 +44,10 @@ fi
 if [ ! -f ".env" ]; then
     echo ""
     echo "======================================================"
-    echo "              API CREDENTIALS INSTRUCTIONS            "
+    echo "              API CREDENTIALS REQUIRED                "
     echo "======================================================"
-    echo "1. Standard method: Go to https://my.telegram.org -> 'API development tools'."
-    echo "2. Press ENTER to use default official Telegram keys (App ID: 6)."
+    echo "Obtain your credentials from https://my.telegram.org"
+    echo "under 'API development tools'."
     echo ""
     echo "--- TIP FOR RUSSIAN NUMBERS (+7) ---"
     echo "Telegram requires your IP to match your phone's country (no foreign VPNs)."
@@ -58,11 +58,17 @@ if [ ! -f ".env" ]; then
     echo ""
 
     # Explicitly read from /dev/tty so curl | bash works without EOF aborts
-    read -p "Enter API_ID [default: 6]: " INPUT_API_ID < /dev/tty || true
-    API_ID=${INPUT_API_ID:-6}
+    read -p "Enter API_ID: " INPUT_API_ID < /dev/tty || true
+    if [ -z "$INPUT_API_ID" ]; then
+        echo "[!] API_ID cannot be empty. Aborting setup."
+        exit 1
+    fi
 
-    read -p "Enter API_HASH [default: eb066357cf21a1154b12e75618a99bcc]: " INPUT_API_HASH < /dev/tty || true
-    API_HASH=${INPUT_API_HASH:-eb066357cf21a1154b12e75618a99bcc}
+    read -p "Enter API_HASH: " INPUT_API_HASH < /dev/tty || true
+    if [ -z "$INPUT_API_HASH" ]; then
+        echo "[!] API_HASH cannot be empty. Aborting setup."
+        exit 1
+    fi
 
     read -p "Enter Phone Number (e.g. +79...): " PHONE_NUMBER < /dev/tty || true
     read -p "Enter 2FA Password (leave empty if none): " PASSWORD_2FA < /dev/tty || true
@@ -82,8 +88,8 @@ if [ ! -f ".env" ]; then
     fi
 
     cat <<EOF > .env
-API_ID=$API_ID
-API_HASH=$API_HASH
+API_ID=$INPUT_API_ID
+API_HASH=$INPUT_API_HASH
 PHONE_NUMBER=$PHONE_NUMBER
 PASSWORD_2FA=$PASSWORD_2FA
 USE_PROXY=$USE_PROXY

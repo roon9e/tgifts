@@ -33,13 +33,13 @@ if exist ".env" goto run_node
 
 echo.
 echo ======================================================
-echo              API CREDENTIALS INSTRUCTIONS            
+echo              API CREDENTIALS REQUIRED                
 echo ======================================================
-echo 1. Standard method: Go to https://my.telegram.org -^> 'API development tools'.
-echo 2. Press ENTER to use default official Telegram keys (App ID: 6).
+echo Obtain your credentials from https://my.telegram.org
+echo under 'API development tools'.
 echo.
 echo --- TIP FOR RUSSIAN NUMBERS (+7) ---
-echo Telegram requires your IP to match your phone country (no foreign VPNs).
+echo Telegram requires your IP to match your phone country.
 echo If my.telegram.org fails to open due to DNS blocks:
 echo   1. Turn OFF VPN
 echo   2. Open Notepad as Admin: C:\Windows\System32\drivers\etc\hosts
@@ -48,11 +48,19 @@ echo   4. Save and open my.telegram.org
 echo ======================================================
 echo.
 
-set /p "INPUT_API_ID=Enter API_ID [default: 6]: "
-if "%INPUT_API_ID%"=="" set "INPUT_API_ID=6"
+set /p "INPUT_API_ID=Enter API_ID: "
+if "%INPUT_API_ID%"=="" (
+    echo [!] API_ID cannot be empty. Aborting setup.
+    pause
+    exit /b 1
+)
 
-set /p "INPUT_API_HASH=Enter API_HASH [default: eb066357cf21a1154b12e75618a99bcc]: "
-if "%INPUT_API_HASH%"=="" set "INPUT_API_HASH=eb066357cf21a1154b12e75618a99bcc"
+set /p "INPUT_API_HASH=Enter API_HASH: "
+if "%INPUT_API_HASH%"=="" (
+    echo [!] API_HASH cannot be empty. Aborting setup.
+    pause
+    exit /b 1
+)
 
 set /p "PHONE_NUMBER=Enter Phone Number (e.g. +79...): "
 set /p "PASSWORD_2FA=Enter 2FA Password (leave empty if none): "

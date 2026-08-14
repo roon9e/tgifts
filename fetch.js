@@ -124,22 +124,25 @@ async function saveMedia(client, document, filenamePrefix, outputDir, ui) {
   console.log("       Telegram Asset Downloader         ");
   console.log("=========================================\n");
 
-  const defaultApiId = "6";
-  const defaultApiHash = "eb066357cf21a1154b12e75618a99bcc";
-
-  // 1. Credentials (read from .env or prompt and store)
+  // 1. Credentials (read from .env or prompt and store; refuse if empty)
   let apiIdStr = (process.env.API_ID || "").trim();
   if (!apiIdStr) {
-    const rawApiId = await input.text(`Enter API ID [default: ${defaultApiId}]: `);
-    apiIdStr = rawApiId.trim() || defaultApiId;
+    apiIdStr = (await input.text("Enter your custom API ID (from my.telegram.org): ")).trim();
+    if (!apiIdStr || isNaN(parseInt(apiIdStr, 10))) {
+      console.error("\n[Error] Valid API_ID is required to run. Aborting.");
+      process.exit(1);
+    }
     updateEnvKey("API_ID", apiIdStr);
   }
   const apiId = parseInt(apiIdStr, 10);
 
   let apiHash = (process.env.API_HASH || "").trim();
   if (!apiHash) {
-    const rawApiHash = await input.text(`Enter API Hash [default: official]: `);
-    apiHash = rawApiHash.trim() || defaultApiHash;
+    apiHash = (await input.text("Enter your custom API Hash (from my.telegram.org): ")).trim();
+    if (!apiHash) {
+      console.error("\n[Error] API_HASH is required to run. Aborting.");
+      process.exit(1);
+    }
     updateEnvKey("API_HASH", apiHash);
   }
 
