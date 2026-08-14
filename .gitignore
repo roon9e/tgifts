@@ -1,0 +1,5 @@
+.env
+*.session
+regular_gifts/
+nft_models/
+node_modules/
