@@ -201,26 +201,35 @@ async function saveMedia(client, document, filenamePrefix, outputDir, ui) {
 
   client.setLogLevel("error");
 
-  await client.start({
-    phoneNumber: async () => {
-      let phone = (process.env.PHONE_NUMBER || "").trim();
-      if (!phone) {
-        phone = (await input.text("Enter phone number: ")).trim();
-        updateEnvKey("PHONE_NUMBER", phone);
-      }
-      return phone;
-    },
-    password: async () => {
-      let pwd = process.env.PASSWORD_2FA !== undefined ? process.env.PASSWORD_2FA : "";
-      if (pwd === "" && !savedSession) {
-        pwd = await input.text("Enter 2FA password (if set): ");
-        if (pwd) updateEnvKey("PASSWORD_2FA", pwd);
-      }
-      return pwd;
-    },
-    phoneCode: async () => await input.text("Enter Telegram verification code: "),
-    onError: (err) => console.error(err),
-  });
+  try {
+    console.log("Connecting to Telegram...");
+    await client.start({
+      phoneNumber: async () => {
+        let phone = (process.env.PHONE_NUMBER || "").trim();
+        if (!phone) {
+          phone = (await input.text("Enter phone number: ")).trim();
+          updateEnvKey("PHONE_NUMBER", phone);
+        }
+        return phone;
+      },
+      password: async () => {
+        let pwd = process.env.PASSWORD_2FA !== undefined ? process.env.PASSWORD_2FA : "";
+        if (pwd === "" && !savedSession) {
+          pwd = await input.text("Enter 2FA password (if set): ");
+          if (pwd) updateEnvKey("PASSWORD_2FA", pwd);
+        }
+        return pwd;
+      },
+      phoneCode: async () => await input.text("Enter Telegram verification code: "),
+      onError: (err) => console.error("Client error callback:", err),
+    });
+  } catch (err) {
+    console.error("\n[Authentication Error]:", err.message || err);
+    if (err.errorMessage) {
+      console.error("[Telegram Error Code]:", err.errorMessage);
+    }
+    process.exit(1);
+  }
 
   // Save session token so verification is never asked again
   const currentSession = client.session.save();
